@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tensordelta"
+version = "0.4.0"
+description = "Lossless storage for sequences of neural network training checkpoints"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["numpy"]
+authors = [{ name = "BAAL STUDIOS" }]
+keywords = ["compression", "checkpoints", "ml", "storage", "lzma"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Archiving :: Compression",
+]
+
+[project.scripts]
+tensordelta = "tensordelta_cli:main"
+
+[tool.setuptools]
+py-modules = ["tensordelta", "tensordelta_cli"]

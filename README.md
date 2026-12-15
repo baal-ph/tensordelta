@@ -39,7 +39,28 @@ comes with a byte exact restore check over every tensor.
    several fold at negligible ratio cost. A fresh base checkpoint is
    written every 12 saves so any point in the run stays reachable.
 
-## Usage
+## Install and command line tool
+
+```
+pip install .
+```
+
+Point it at a folder of `.npz` checkpoint files, one file per save. File
+name order is the sequence order.
+
+```
+tensordelta pack   my_run/          my_run.td
+tensordelta unpack my_run.td        restored/
+tensordelta info   my_run.td
+```
+
+Restore is byte exact, including each tensor's original numpy dtype.
+Supported tensor element sizes are 1, 2, and 4 bytes (float32, bfloat16,
+float16, int32, uint8, bool, and friends). Tensors of other element sizes
+are refused with a clear error rather than silently altered, because the
+lossless promise comes first.
+
+## Library usage
 
 ```python
 import tensordelta as td
